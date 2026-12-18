@@ -540,7 +540,11 @@ export class AcademicDatabaseManager {
         if (Array.isArray(parsed.users)) {
           let updated = false;
           parsed.users = parsed.users.map((user) => {
-            if (!user.photoUrl || user.photoUrl === LEGACY_DEFAULT_PROFILE_PHOTO) {
+            if (
+              !user.photoUrl ||
+              user.photoUrl === LEGACY_DEFAULT_PROFILE_PHOTO ||
+              user.photoUrl.includes('profile-photo')
+            ) {
               updated = true;
               return { ...user, photoUrl: DEFAULT_PROFILE_PHOTO };
             }
