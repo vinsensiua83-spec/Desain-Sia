@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { ActiveScreen, JadwalKuliah } from '../types';
-import { dbManager } from '../database/db';
+import { dbManager, DEFAULT_PROFILE_PHOTO } from '../database/db';
 import {
   Bell,
   MoreHorizontal,
@@ -108,17 +108,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     <div className="flex-1 px-5 pt-1 pb-6 overflow-y-auto no-scrollbar relative select-none">
       {/* 1. Top Profile Card */}
       <div className="bg-[#e9eaee] rounded-[24px] p-4 text-stone-800 shadow-md flex items-center justify-between relative">
-        <div 
-          onClick={() => onNavigate('biodata')} 
+        <div
+          onClick={() => onNavigate('biodata')}
           className="flex items-center gap-3.5 cursor-pointer flex-1 group"
         >
           {/* Avatar */}
           <div className="w-13 h-13 rounded-full overflow-hidden border-2 border-white shadow-sm shrink-0 bg-stone-300 relative">
             <img
-              src={
-                currentUser?.photoUrl ||
-                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'
-              }
+              src={currentUser?.photoUrl || DEFAULT_PROFILE_PHOTO}
               alt={currentUser?.nama || 'Foto Mahasiswa'}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform"
             />

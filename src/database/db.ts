@@ -8,6 +8,11 @@ import {
   JadwalDosen,
   NotificationItem,
 } from '../types';
+import profilePhoto from '../assets/profile-photo.jpg';
+
+const LEGACY_DEFAULT_PROFILE_PHOTO =
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400';
+export const DEFAULT_PROFILE_PHOTO = profilePhoto;
 
 const DB_STORAGE_KEY = 'USD_ACADEMIC_PORTAL_DATABASE_V1';
 const AUTH_SESSION_KEY = 'USD_ACADEMIC_PORTAL_SESSION_V1';
@@ -40,7 +45,7 @@ const DEFAULT_USER: User = {
   emailOrtu: 'dewaashura83@gmail.com',
   ipk: 3.92,
   poinKeaktifan: 150,
-  photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400',
+  photoUrl: DEFAULT_PROFILE_PHOTO,
   statusMahasiswa: 'Aktif',
   semester: 4,
   tahunMasuk: 2024,
@@ -530,6 +535,21 @@ export class AcademicDatabaseManager {
           notifikasi: DEFAULT_NOTIFIKASI,
           lastUpdated: new Date().toISOString(),
         });
+      } else {
+        const parsed = JSON.parse(existing) as DatabaseSchema;
+        if (Array.isArray(parsed.users)) {
+          let updated = false;
+          parsed.users = parsed.users.map((user) => {
+            if (!user.photoUrl || user.photoUrl === LEGACY_DEFAULT_PROFILE_PHOTO) {
+              updated = true;
+              return { ...user, photoUrl: DEFAULT_PROFILE_PHOTO };
+            }
+            return user;
+          });
+          if (updated) {
+            this.saveState(parsed);
+          }
+        }
       }
     } catch (e) {
       console.warn('LocalStorage error, using in-memory state', e);
@@ -626,9 +646,7 @@ export class AcademicDatabaseManager {
       emailOrtu: newUserData.emailOrtu || 'wali.mahasiswa@gmail.com',
       ipk: newUserData.ipk ?? 3.85,
       poinKeaktifan: newUserData.poinKeaktifan ?? 120,
-      photoUrl:
-        newUserData.photoUrl ||
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400',
+      photoUrl: newUserData.photoUrl || DEFAULT_PROFILE_PHOTO,
       statusMahasiswa: 'Aktif',
       semester: newUserData.semester ?? 4,
       tahunMasuk: newUserData.tahunMasuk ?? 2024,

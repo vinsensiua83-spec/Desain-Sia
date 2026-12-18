@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { DEFAULT_PROFILE_PHOTO } from '../database/db';
 import { 
   KeyRound, 
   Mail, 
@@ -78,10 +79,7 @@ export const BiodataScreen: React.FC = () => {
       <div className="flex flex-col items-center justify-center my-2 text-center">
         <div className="w-20 h-20 rounded-full overflow-hidden border-3 border-white shadow-lg bg-blue-700 relative">
           <img
-            src={
-              currentUser?.photoUrl ||
-              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'
-            }
+            src={currentUser?.photoUrl || DEFAULT_PROFILE_PHOTO}
             alt={currentUser?.nama || 'Foto Mahasiswa'}
             className="w-full h-full object-cover"
           />

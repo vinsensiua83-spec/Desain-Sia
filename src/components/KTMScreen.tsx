@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { DEFAULT_PROFILE_PHOTO } from '../database/db';
 import { 
   Download, 
   RotateCw, 
@@ -82,7 +83,7 @@ export const KTMScreen: React.FC = () => {
                 {/* Formal Blue Background Student Photo */}
                 <div className="w-20 h-26 rounded-xl overflow-hidden border-2 border-white/80 shadow-md shrink-0 bg-blue-700 relative">
                   <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400"
+                    src={currentUser?.photoUrl || DEFAULT_PROFILE_PHOTO}
                     alt={nama}
                     className="w-full h-full object-cover filter contrast-105"
                   />
